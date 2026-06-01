@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Registrar Empréstimo</h1>
+
+<form method="POST">
+
+    <h3>Dados da Turma</h3>
+
+    <p>
+        <label>Turma</label><br>
+        <input type="text" name="turma" required>
+    </p>
+
+    <p>
+        <label>Professor</label><br>
+        <input type="text" name="professor" required>
+    </p>
+
+    <h3>Alunos Responsáveis</h3>
+
+    <p><input type="text" name="responsavel1" placeholder="Responsável 1"></p>
+
+    <p><input type="text" name="responsavel2" placeholder="Responsável 2"></p>
+
+    <p><input type="text" name="responsavel3" placeholder="Responsável 3"></p>
+
+    <p><input type="text" name="responsavel4" placeholder="Responsável 4"></p>
+
+    <h3>Samsung</h3>
+
+    {% for equipamento in samsung %}
+        <label>
+            <input
+                type="checkbox"
+                name="equipamentos"
+                value="{{ equipamento.id }}"
+            >
+            {{ equipamento.numero }}
+        </label>
+    {% endfor %}
+
+    <h3>Positivo</h3>
+
+    {% for equipamento in positivo %}
+        <label>
+            <input
+                type="checkbox"
+                name="equipamentos"
+                value="{{ equipamento.id }}"
+            >
+            {{ equipamento.numero }}
+        </label>
+    {% endfor %}
+
+    <h3>Multilaser</h3>
+
+    {% for equipamento in multilaser %}
+        <label>
+            <input
+                type="checkbox"
+                name="equipamentos"
+                value="{{ equipamento.id }}"
+            >
+            {{ equipamento.numero }}
+        </label>
+    {% endfor %}
+
+    <br><br>
+
+    <button type="submit">
+        Registrar Empréstimo
+    </button>
+
+</form>
+
+{% endblock %}
